@@ -1,0 +1,228 @@
+{
+  "features": [
+    {
+      "icon": "features-1",
+      "lines": ["POS & Billing", "Fast and easy billing", "for your store."]
+    },
+    {
+      "icon": "features-2",
+      "lines": [
+        "Inventory Management",
+        "Track stock and manage",
+        "all outlets."
+      ]
+    },
+    {
+      "icon": "features-3",
+      "lines": [
+        "Sales & Reports",
+        "Clear insights to make",
+        "better decisions."
+      ]
+    },
+    {
+      "icon": "features-4",
+      "lines": [
+        "Multiple Outlets",
+        "Manage all your branches",
+        "from one place."
+      ]
+    }
+  ],
+  "work": [
+    {
+      "icon": "work-1",
+      "lines": [
+        "Sales & billing",
+        "Everyday checkout",
+        "Find products, manage your cart and",
+        "complete sales from one simple screen."
+      ]
+    },
+    {
+      "icon": "work-2",
+      "lines": [
+        "Inventory",
+        "Stock management",
+        "Keep track of available products and",
+        "stay on top of stock movements."
+      ]
+    },
+    {
+      "icon": "work-3",
+      "lines": [
+        "Purchases",
+        "Stock replenishment",
+        "Record incoming purchases and keep",
+        "your product records organised."
+      ]
+    },
+    {
+      "icon": "work-4",
+      "lines": [
+        "Customers",
+        "Customer records",
+        "Keep customer details and sales",
+        "history together in one place."
+      ]
+    },
+    {
+      "icon": "work-5",
+      "lines": [
+        "Stock transfers",
+        "Store operations",
+        "Move stock between locations and",
+        "keep transfer records organised."
+      ]
+    },
+    {
+      "icon": "work-6",
+      "lines": [
+        "Business reports",
+        "Performance insights",
+        "Review sales trends and understand",
+        "how your business is performing."
+      ]
+    },
+    {
+      "icon": "work-7",
+      "lines": [
+        "Transactions",
+        "Sales history",
+        "Find previous transactions and",
+        "review completed sales."
+      ]
+    },
+    {
+      "icon": "work-8",
+      "lines": [
+        "Product catalogue",
+        "Product management",
+        "Organise product details, categories",
+        "and prices in a single workspace."
+      ]
+    }
+  ],
+  "inventoryNotes": [
+    {
+      "icon": "inventoryNotes-1",
+      "lines": ["Stock overview", "See quantities across your products."]
+    },
+    {
+      "icon": "inventoryNotes-2",
+      "lines": ["Low-stock visibility", "Know what needs restocking."]
+    },
+    {
+      "icon": "inventoryNotes-3",
+      "lines": ["Stock transfers", "Move stock between outlets."]
+    }
+  ],
+  "faq": [
+    "FAQs",
+    "Frequently Asked Questions",
+    "Find quick answers to common questions about our POS.",
+    "What is myPOS?",
+    "myPOS is an all-in-one point of sale (POS) solution that helps you manage sales, inventory, customers, and reports – all in one place.",
+    "Who can use myPOS?",
+    "Do I need special hardware?",
+    "Can I manage multiple locations?",
+    "Is my data secure?",
+    "Can I try it before buying?"
+  ],
+  "motion": [
+    "BUSINESS IN MOTION",
+    "SALES PROCESSED",
+    "PRODUCTS TRACKED",
+    "INVOICES GENERATED",
+    "STOCK UPDATED",
+    "BUSINESSES CONNECTED"
+  ],
+  "recommend": [
+    "See recommendations \nfor your business.",
+    "Company website",
+    "What would you like to spend less time on?",
+    "Chasing receipts",
+    "Approving spend",
+    "Paying bills",
+    "Closing the books",
+    "Managing travel",
+    "Tracking subscriptions",
+    "Get my recommendations",
+    "By continuing, you understand that Ramp uses AI to suggest content and acknowledge our Privacy Policy."
+  ],
+  "footerGroups": [
+    [
+      "Company",
+      "About Us",
+      "Careers",
+      "Customers",
+      "Help Center",
+      "Product Updates",
+      "Contact"
+    ],
+    [
+      "Product",
+      "POS System",
+      "Inventory",
+      "Sales",
+      "Accounts",
+      "Reporting",
+      "Mobile App"
+    ],
+    [
+      "Platform",
+      "Overview",
+      "Integrations",
+      "Multi-Store",
+      "Users & Roles",
+      "Permissions",
+      "Security"
+    ],
+    [
+      "Solutions",
+      "Retail",
+      "Wholesale",
+      "Distribution",
+      "Small Business",
+      "Multi-Outlet"
+    ],
+    ["Resources", "Guides", "Blog", "FAQs", "Support", "Status"],
+    ["Partners", "Reseller Program", "Technology Partners", "Solution Partners"]
+  ],
+  "plans": [
+    [
+      "Free",
+      "Starter",
+      "Core features to get you started.",
+      "Rs. 0",
+      "Single location POS",
+      "Basic sales & inventory",
+      "Offline mode",
+      "Community support",
+      "Download Free"
+    ],
+    [
+      "Most Popular",
+      "Business",
+      "For growing multi-branch businesses.",
+      "Contact Sales",
+      "Everything in Starter",
+      "Multi-location & multi-company",
+      "FBR / PRA / KPRA / SRB e-invoicing",
+      "WhatsApp, SMS & email receipts",
+      "Role-based staff access",
+      "Book a Free Demo"
+    ],
+    [
+      "Custom",
+      "Enterprise",
+      "Tailored builds for large operations.",
+      "Custom",
+      "Everything in Business",
+      "Custom application development",
+      "Dedicated onboarding & training",
+      "Priority 24-hour support",
+      "Book a Free Demo"
+    ]
+  ]
+}
