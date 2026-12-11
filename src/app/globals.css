@@ -26,6 +26,10 @@ ul,
 fieldset {
   margin: 0;
 }
+html,
+body {
+  overflow-x: clip;
+}
 body {
   min-width: 280px;
 }
@@ -346,7 +350,7 @@ footer a:hover {
   position: relative;
   min-height: 14.3vw;
   padding: 1.6vw 1.6vw 3.2vw;
-  box-shadow: 0 0.55vw 0 #e8eff6;
+  box-shadow: none;
   transition: transform 0.22s ease;
 }
 .feature-card:hover,
@@ -444,9 +448,37 @@ footer a:hover {
   font-size: clamp(12px, 1vw, 27px);
 }
 .industries {
+  display: flex;
+  justify-content: space-between;
+  align-items: stretch;
+  gap: 1cqw;
   width: 39%;
   min-width: 280px;
   margin: 2.4vw auto 0;
+  padding: 0;
+  list-style: none;
+  container-type: inline-size;
+}
+.industries li {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.9cqw;
+  flex: 0 1 auto;
+  height: 7.2cqw;
+  padding: 0 4cqw;
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 2.5cqw;
+  font: 400 2.1cqw/1 "Inter", "Roboto", Arial, sans-serif;
+  color: #1a1a1a;
+  white-space: nowrap;
+}
+.industries li svg {
+  flex: none;
+  width: 2.5cqw;
+  height: 2.5cqw;
+  color: #e5b000;
 }
 .recommend {
   text-align: center;
@@ -570,6 +602,37 @@ footer a:hover {
   grid-column: 1/-1;
   accent-color: #d4bd00;
 }
+.controls input[type="range"] {
+  appearance: none;
+  -webkit-appearance: none;
+  height: 20px;
+  background: linear-gradient(
+      to right,
+      #252525 var(--value),
+      #e3e3e7 var(--value)
+    )
+    center / 100% 7px no-repeat;
+  border-radius: 99px;
+}
+.controls input[type="range"]::-webkit-slider-runnable-track {
+  background: transparent;
+}
+.controls input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border: 1px solid #383838;
+  border-radius: 50%;
+  background: #fff;
+}
+.controls input[type="range"]::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border: 1px solid #383838;
+  border-radius: 50%;
+  background: #fff;
+}
 .summary {
   padding: 2vw;
   background: linear-gradient(130deg, #fffef4, #fff);
@@ -626,25 +689,36 @@ footer a:hover {
   border-radius: 5.146px;
 }
 .needs-marquee {
+  position: relative;
   width: 100%;
   margin: 0 auto;
   padding-block: 8px;
   overflow-x: hidden;
   overflow-y: visible;
-  -webkit-mask-image: linear-gradient(
-    to right,
-    transparent 0%,
-    black 12%,
-    black 88%,
-    transparent 100%
-  );
-  mask-image: linear-gradient(
-    to right,
-    transparent 0%,
-    black 12%,
-    black 88%,
-    transparent 100%
-  );
+}
+.needs-marquee::before,
+.needs-marquee::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 20;
+  width: 14%;
+  pointer-events: none;
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
+}
+.needs-marquee::before {
+  left: 0;
+  background: linear-gradient(to right, #fff 0%, rgba(255, 255, 255, 0.7) 40%, rgba(255, 255, 255, 0) 100%);
+  -webkit-mask-image: linear-gradient(to right, #000 35%, transparent 100%);
+  mask-image: linear-gradient(to right, #000 35%, transparent 100%);
+}
+.needs-marquee::after {
+  right: 0;
+  background: linear-gradient(to left, #fff 0%, rgba(255, 255, 255, 0.7) 40%, rgba(255, 255, 255, 0) 100%);
+  -webkit-mask-image: linear-gradient(to left, #000 35%, transparent 100%);
+  mask-image: linear-gradient(to left, #000 35%, transparent 100%);
 }
 .needs-row {
   position: relative;
@@ -845,6 +919,25 @@ footer a:hover {
 }
 .chevron {
   margin-left: auto;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: clamp(24px, 1.9vw, 40px);
+  height: clamp(24px, 1.9vw, 40px);
+  border-radius: 50%;
+  background: #f4f4f4;
+  color: #191a15;
+  transition:
+    transform 0.25s ease,
+    background 0.25s ease;
+}
+.chevron svg {
+  width: 60%;
+  height: 60%;
+}
+.accordion button[aria-expanded="true"] .chevron {
+  transform: rotate(180deg);
+  background: #ffed24;
 }
 .accordion p {
   margin: 0 2em 1.4em 5em;
@@ -1093,9 +1186,28 @@ dialog::backdrop {
     padding: 0 3vw;
   }
   .industries {
-    width: 75%;
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: center;
+    gap: 6px;
+    width: 96%;
     min-width: 0;
     margin-top: 26px;
+    padding: 0;
+    height: auto;
+  }
+  .industries li {
+    flex: 0 1 auto;
+    min-width: 0;
+    height: 38px;
+    padding: 0 9px;
+    gap: 5px;
+    border-radius: 11px;
+    font-size: 11.5px;
+  }
+  .industries li svg {
+    width: 14px;
+    height: 14px;
   }
   .recommend {
     padding: 44px 5%;
@@ -1138,21 +1250,9 @@ dialog::backdrop {
   .summary {
     padding: 22px;
   }
-  .needs-marquee {
-    -webkit-mask-image: linear-gradient(
-      to right,
-      transparent 0%,
-      black 6%,
-      black 94%,
-      transparent 100%
-    );
-    mask-image: linear-gradient(
-      to right,
-      transparent 0%,
-      black 6%,
-      black 94%,
-      transparent 100%
-    );
+  .needs-marquee::before,
+  .needs-marquee::after {
+    width: 9%;
   }
   .needs-card {
     width: 300px;
@@ -1275,6 +1375,9 @@ dialog::backdrop {
   background: #fff9c5;
   border-radius: 6px;
 }
+.input-label img {
+  display: none;
+}
 .tag img {
   width: 1.15em;
   height: 1.15em;
@@ -1314,4 +1417,307 @@ dialog::backdrop {
 }
 .recommend {
   background-image: linear-gradient(90deg, #fff, #d4d3d1 31%, #e5e1de 65%, #fff), url('/assets/recommendations-background.webp');
+}
+
+/* Business network animation */
+.network-art {
+  user-select: none;
+  -webkit-user-select: none;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 72.9167 / 25.1302;
+  overflow: hidden;
+  container-type: inline-size;
+}
+.net-stage {
+  position: absolute;
+  inset: 0;
+  -webkit-mask-image: linear-gradient(to bottom, #000 80%, transparent 100%),
+    linear-gradient(to right, transparent 0%, #000 12%, #000 88%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 80%, transparent 100%),
+    linear-gradient(to right, transparent 0%, #000 12%, #000 88%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+.network-art:hover .net-orbit,
+.network-art:hover .net-counter {
+  animation-play-state: paused;
+}
+.net-ripple {
+  position: absolute;
+  left: 50%;
+  top: 14.6cqw;
+  width: 9cqw;
+  height: 9cqw;
+  margin: -4.5cqw 0 0 -4.5cqw;
+  border: 0.12cqw solid #fde92699;
+  border-radius: 50%;
+  opacity: 0;
+  animation: net-ripple 4.5s ease-out infinite;
+}
+.net-ripple.r2 {
+  animation-delay: 1.5s;
+}
+.net-ripple.r3 {
+  animation-delay: 3s;
+}
+.net-orbit {
+  position: absolute;
+  left: 50%;
+  top: 58.2cqw;
+  width: 0;
+  height: 0;
+  animation: net-spin 120s linear infinite;
+}
+.net-orbit.inner {
+  --r: 47cqw;
+  animation-duration: 90s;
+  animation-direction: reverse;
+}
+.net-orbit.outer {
+  --r: 56.5cqw;
+}
+.net-ring {
+  position: absolute;
+  left: calc(var(--r) * -1);
+  top: calc(var(--r) * -1);
+  width: calc(var(--r) * 2);
+  height: calc(var(--r) * 2);
+  border: 0.15cqw solid #e2e2e2;
+  border-radius: 50%;
+}
+.net-slot,
+.net-arm,
+.net-unrot,
+.net-counter {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+}
+.net-slot {
+  transform: rotate(var(--a));
+}
+.net-arm {
+  transform: translateY(calc(var(--r) * -1));
+}
+.net-unrot {
+  transform: rotate(calc(var(--a) * -1));
+}
+.net-counter {
+  animation: net-spin 120s linear infinite reverse;
+}
+.inner .net-counter {
+  animation-duration: 90s;
+  animation-direction: normal;
+}
+.net-chip {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: translate(-50%, -50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8cqw;
+  padding: 0.5cqw 1.5cqw 0.5cqw 0.5cqw;
+  background: #fff;
+  border: 0.08cqw solid #ececec;
+  border-radius: 99px;
+  box-shadow: 0 0.4cqw 1.4cqw #1a1a1a14;
+  white-space: nowrap;
+  font: 500 1.3cqw/1 "Inter", Arial, sans-serif;
+  color: #1a1a1a;
+}
+.net-chip:not(:has(b)) {
+  padding: 0.5cqw;
+}
+.net-chip b {
+  font-weight: 500;
+}
+.net-chip-icon {
+  display: grid;
+  place-items: center;
+  width: 3.2cqw;
+  height: 3.2cqw;
+  border-radius: 50%;
+  background: #f4f4f4;
+}
+.net-chip-icon svg {
+  width: 1.7cqw;
+  height: 1.7cqw;
+}
+.net-chip.yellow .net-chip-icon {
+  background: #fdeeb0;
+}
+.net-chip.orange .net-chip-icon {
+  background: transparent;
+  color: #f97316;
+}
+.net-chip.green .net-chip-icon {
+  background: #e3f1e6;
+  color: #0b7a2a;
+}
+.net-logo {
+  position: absolute;
+  left: 50%;
+  top: 14.6cqw;
+  display: grid;
+  place-items: center;
+  z-index: 2;
+  width: 8.4cqw;
+  height: 8.4cqw;
+  transform: translate(-50%, -50%);
+  background: linear-gradient(145deg, #fff04d 0%, #fde926 55%, #f6d800 100%);
+  border-radius: 1.8cqw;
+  box-shadow:
+    0 0 0 0.9cqw #fffbd0,
+    0 0 0 1.8cqw #fffde8,
+    0 1cqw 3cqw #fde926aa;
+  animation: net-pulse 3.2s ease-in-out infinite;
+}
+.net-logo img {
+  width: 62%;
+  height: 62%;
+  object-fit: contain;
+}
+.net-float {
+  position: absolute;
+  animation: net-bob 4s ease-in-out infinite;
+}
+.net-badge {
+  z-index: 3;
+  box-shadow: 0 0.4cqw 1.4cqw #1a1a1a14;
+  left: 8.5cqw;
+  top: 13.6cqw;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8cqw;
+  padding: 0.7cqw 1.4cqw 0.7cqw 0.8cqw;
+  background: #e6f2e8;
+  border: 0.08cqw solid #d5e8d9;
+  border-radius: 99px;
+  font: 500 1.25cqw/1 "Inter", Arial, sans-serif;
+  color: #1a1a1a;
+}
+.net-badge-dot {
+  display: grid;
+  place-items: center;
+  width: 2cqw;
+  height: 2cqw;
+  background: #0b7a2a;
+  border-radius: 50%;
+  color: #fff;
+}
+.net-badge-dot svg {
+  width: 1.2cqw;
+  height: 1.2cqw;
+}
+@keyframes net-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes net-bob {
+  50% {
+    transform: translateY(-0.7cqw);
+  }
+}
+@keyframes net-ripple {
+  0% {
+    opacity: 0.8;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(4.2);
+  }
+}
+@keyframes net-ripple-sm {
+  0% {
+    opacity: 0.8;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.6);
+  }
+}
+@keyframes net-pulse {
+  50% {
+    transform: translate(-50%, -50%) scale(1.06);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .net-orbit,
+  .net-counter,
+  .net-logo,
+  .net-float {
+    animation: none;
+  }
+}
+
+.net-chip {
+  transition:
+    opacity 0.7s ease,
+    filter 0.7s ease,
+    scale 0.7s ease;
+}
+.net-chip.is-out {
+  opacity: 0;
+  filter: blur(3px);
+  scale: 0.92;
+}
+
+@media (max-width: 760px) {
+  .network {
+    overflow: hidden;
+  }
+  .network-art {
+    width: 190%;
+    margin-left: -45%;
+  }
+  .net-stage {
+    -webkit-mask-image: linear-gradient(to bottom, #000 80%, transparent 100%),
+      linear-gradient(
+        to right,
+        transparent 23.7%,
+        #000 33%,
+        #000 67%,
+        transparent 76.3%
+      );
+    mask-image: linear-gradient(to bottom, #000 80%, transparent 100%),
+      linear-gradient(
+        to right,
+        transparent 23.7%,
+        #000 33%,
+        #000 67%,
+        transparent 76.3%
+      );
+  }
+  .net-ripple {
+    animation-name: net-ripple-sm;
+  }
+  .net-chip {
+    font-size: 1.9cqw;
+    gap: 1cqw;
+    padding: 0.7cqw 2cqw 0.7cqw 0.7cqw;
+  }
+  .net-chip:not(:has(b)) {
+    padding: 0.7cqw;
+  }
+  .net-chip-icon {
+    width: 4.2cqw;
+    height: 4.2cqw;
+  }
+  .net-chip-icon svg {
+    width: 2.3cqw;
+    height: 2.3cqw;
+  }
+  .net-badge {
+    display: none;
+  }
+  .metrics {
+    margin-top: -17vw;
+  }
 }

@@ -44,7 +44,7 @@ export default function Pricing({ onDemo }) {
                 </Action>
               ) : (
                 <Action variant={index === 1 ? "" : "white"} onClick={onDemo}>
-                  {items.at(-1)} →
+                  {items.at(-1)}
                 </Action>
               )}
             </article>

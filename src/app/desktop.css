@@ -364,7 +364,7 @@
     width: 4.6589vw;
     height: 1.1719vw;
     font-family: "REM", Arial, sans-serif;
-    font-size: 0.9375vw;
+    font-size: 0.82vw;
     font-weight: 400;
     color: #191a15;
     letter-spacing: -0.03em;
@@ -379,7 +379,7 @@
     width: 5.4401vw;
     height: 1.1719vw;
     font-family: "REM", Arial, sans-serif;
-    font-size: 0.9375vw;
+    font-size: 0.82vw;
     font-weight: 400;
     color: #191a15;
     letter-spacing: -0.03em;
@@ -394,7 +394,7 @@
     width: 3.7995vw;
     height: 1.1719vw;
     font-family: "REM", Arial, sans-serif;
-    font-size: 0.9375vw;
+    font-size: 0.82vw;
     font-weight: 400;
     color: #191a15;
     letter-spacing: -0.03em;
@@ -409,7 +409,7 @@
     width: 5.1537vw;
     height: 1.1719vw;
     font-family: "REM", Arial, sans-serif;
-    font-size: 0.9375vw;
+    font-size: 0.82vw;
     font-weight: 400;
     color: #191a15;
     letter-spacing: -0.03em;
@@ -424,7 +424,7 @@
     width: 2.8125vw;
     height: 1.1719vw;
     font-family: "REM", Arial, sans-serif;
-    font-size: 0.9375vw;
+    font-size: 0.82vw;
     font-weight: 400;
     color: #191a15;
     letter-spacing: -0.03em;
@@ -506,14 +506,14 @@
     border: 0;
     color: inherit;
     font-family: "REM", Arial, sans-serif;
-    font-size: 0.6406vw;
+    font-size: 0.8vw;
     font-weight: 400;
     letter-spacing: 0em;
-    line-height: 0.8073vw;
+    line-height: 1vw;
   }
   .activity-inner {
     width: 73.2612vw;
-    height: 3.7271vw;
+    height: 4.2vw;
     margin: 0 auto;
     background: #ffffff;
   }
@@ -522,14 +522,14 @@
     gap: 0.55vw;
   }
   .activity-pulse {
-    width: 1.05vw;
-    height: 1.05vw;
+    width: 1.3vw;
+    height: 1.3vw;
   }
   .activity-item {
     padding-inline: 2.75vw;
   }
   .activity-item::after {
-    height: 1.05vw;
+    height: 1.3vw;
   }
   .features h2 {
     left: 0vw;
@@ -1291,6 +1291,14 @@
     background: #ffed24;
     border-color: #e0ebff;
     color: #000000;
+  }
+  .network-art {
+    position: absolute;
+    left: 13.5371vw;
+    top: 0.9115vw;
+    width: 72.9167vw;
+    height: 25.1302vw;
+    aspect-ratio: auto;
   }
   .network > img {
     left: 13.5371vw;

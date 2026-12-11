@@ -69,9 +69,9 @@ export function Hero({ onDemo }) {
               </a>
             ))}
             {process.env.NEXT_PUBLIC_SIGN_IN_URL ? (
-              <a href={process.env.NEXT_PUBLIC_SIGN_IN_URL}>Sign in</a>
+              <a href={process.env.NEXT_PUBLIC_SIGN_IN_URL}>Sign up</a>
             ) : (
-              <span aria-disabled="true" title="Sign-in URL has not been configured">Sign in</span>
+              <span aria-disabled="true" title="Sign-up URL has not been configured">Sign up</span>
             )}
             <Action
               onClick={() => {
@@ -80,7 +80,7 @@ export function Hero({ onDemo }) {
                 onDemo();
               }}
             >
-              Book a Demo
+              Let&apos;s Talk
             </Action>
           </nav>
         </div>
@@ -92,9 +92,9 @@ export function Hero({ onDemo }) {
           reports - all in one place.
         </p>
         <div className="actions">
-          <Action onClick={onDemo}>Book a Demo →</Action>
+          <Action onClick={onDemo}>Book a Demo</Action>
           <Action variant="white" href="#features">
-            Explore Features →
+            Explore Features
           </Action>
         </div>
       </div>
