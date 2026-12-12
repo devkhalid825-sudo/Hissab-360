@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { Heading, Artwork } from "./UI";
 import data from "../content.json";
+import { usePlans, useSite } from "../lib/site";
 const questions = [data.faq[3], ...data.faq.slice(5)];
 const answers = [
   data.faq[4],
@@ -12,6 +13,17 @@ const answers = [
 ];
 export default function FAQ() {
   const [open, setOpen] = useState(0);
+  // The trial answer follows the plans and trial length set by the admin.
+  const plans = usePlans();
+  const site = useSite();
+  const free = plans?.find((p) => p.is_free);
+  const days = site?.trial_days || free?.duration_days;
+  const shown = [...answers];
+  if (free) {
+    shown[5] = `Yes. Start with the free ${free.label} plan${
+      days && days < 3650 ? ` for ${days} days` : ""
+    }, download the app, or book a demo to see the product.`;
+  }
   return (
     <section className="faq" id="faq">
       <Heading
@@ -44,7 +56,7 @@ export default function FAQ() {
               </button>
             </h3>
             <p id={"answer-" + i} hidden={open !== i}>
-              {answers[i]}
+              {shown[i]}
             </p>
           </article>
         ))}

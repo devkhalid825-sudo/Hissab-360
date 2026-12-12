@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef } from "react";
+import React, { useEffect, useRef } from "react";
 import { Hero, ActivityStrip } from "../components/Hero";
 import {
   Features,
@@ -13,33 +13,46 @@ import SavingsCalculator from "../components/SavingsCalculator";
 import Pricing from "../components/Pricing";
 import FAQ from "../components/FAQ";
 import Footer from "../components/Footer";
+import DownloadDialog from "../components/DownloadDialog";
 import { Artwork } from "../components/UI";
+import { CONTACT_PATH } from "../lib/site";
 
 export default function HomePage() {
   const dialog = useRef(null);
-  function showDemo() {
-    if (process.env.NEXT_PUBLIC_DEMO_URL)
-      window.location.assign(process.env.NEXT_PUBLIC_DEMO_URL);
-    else dialog.current?.showModal();
+  // "Book a demo" buttons go to the contact form (or a booking page if set).
+  function bookDemo() {
+    window.location.assign(
+      process.env.NEXT_PUBLIC_DEMO_URL || `${CONTACT_PATH}?topic=demo`,
+    );
   }
+  // "View demo" shows a real screenshot of the app.
+  function showPreview() {
+    dialog.current?.showModal();
+  }
+  useEffect(() => {
+    if (window.location.hash === "#download") {
+      window.dispatchEvent(new Event("h360:downloads"));
+    }
+  }, []);
   return (
     <>
       <a className="skip" href="#features">
         Skip to features
       </a>
       <main>
-        <Hero onDemo={showDemo} />
+        <Hero onDemo={bookDemo} />
         <ActivityStrip />
         <Features />
         <GrowingBusinesses />
         <Recommendations />
-        <Inventory />
-        <SavingsCalculator onDemo={showDemo} />
-        <BusinessNeeds onDemo={showDemo} />
-        <Pricing onDemo={showDemo} />
+        <Inventory onDemo={bookDemo} onPreview={showPreview} />
+        <SavingsCalculator onDemo={bookDemo} />
+        <BusinessNeeds onDemo={showPreview} />
+        <Pricing />
         <FAQ />
       </main>
-      <Footer onDemo={showDemo} />
+      <Footer onDemo={bookDemo} />
+      <DownloadDialog />
       <dialog
         ref={dialog}
         aria-labelledby="demo-title"
@@ -54,7 +67,13 @@ export default function HomePage() {
               <button aria-label="Close preview">×</button>
             </form>
           </header>
-          <Artwork name="dashboard" alt="Hissab 360 sales dashboard" />
+          <Artwork
+            src="/assets/screens/dashboard.webp"
+            width="2824"
+            height="1377"
+            loading="lazy"
+            alt="Hissab 360 sales dashboard"
+          />
           <a href="#inventory" onClick={() => dialog.current.close()}>
             Explore inventory →
           </a>

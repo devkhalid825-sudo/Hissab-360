@@ -1,9 +1,9 @@
 import React from "react";
 
-export function Artwork({ name, alt = "", ...props }) {
+export function Artwork({ name, src, alt = "", ...props }) {
   return (
     <img
-      src={"/assets/" + name + ".svg"}
+      src={src || "/assets/" + name + ".svg"}
       alt={alt}
       {...props}
     />

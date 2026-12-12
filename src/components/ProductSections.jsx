@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from "react";
 import { Artwork, Action, Heading } from "./UI";
+import InventoryBento from "./InventoryBento";
 import data from "../content.json";
+import { useBusinessTypes } from "../lib/site";
 
 export function Features() {
   return (
@@ -201,13 +203,16 @@ export function NetworkAnimation() {
   );
 }
 export function GrowingBusinesses() {
+  // Live count of the business types the admin has enabled.
+  const types = useBusinessTypes();
+  const typeCount = types?.length ? `${types.length}` : "10+";
   return (
     <section id="customers" className="growing wrap">
       <div className="network">
         <NetworkAnimation />
         <dl className="metrics">
           {[
-            ["10+", "Business Types"],
+            [typeCount, "Business Types"],
             ["50+", "Core Features"],
             ["1", "Simple System"],
           ].map(([n, t]) => (
@@ -238,34 +243,8 @@ export function GrowingBusinesses() {
     </section>
   );
 }
-export function Inventory() {
-  return (
-    <section className="inventory wrap" id="inventory">
-      <Heading
-        title="Every product. Every outlet. In view."
-        description="Track stock, spot low quantities and manage transfers from one organised workspace."
-      />
-      <Artwork
-        className="inventory-window"
-        name="inventory"
-        loading="lazy"
-        alt="Inventory overview showing products, outlets, low stock alerts and transfers"
-      />
-      <div className="inventory-notes">
-        {data.inventoryNotes.map(({ icon, lines }) => (
-          <article key={icon}>
-            <span className="icon">
-              <Artwork name={icon} />
-            </span>
-            <div>
-              <h3>{lines[0]}</h3>
-              <p>{lines[1]}</p>
-            </div>
-          </article>
-        ))}
-      </div>
-    </section>
-  );
+export function Inventory({ onDemo, onPreview } = {}) {
+  return <InventoryBento onDemo={onDemo} onPreview={onPreview} />;
 }
 export function BusinessNeeds({ onDemo }) {
   const rows = [data.work.slice(0, 4), data.work.slice(4, 8)];

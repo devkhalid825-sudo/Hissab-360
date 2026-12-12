@@ -7,6 +7,8 @@ import "@fontsource/rem/latin-400.css";
 import "@fontsource/poppins/latin-700.css";
 import "./globals.css";
 import "./desktop.css";
+import "./inventory-bento.css";
+import "./integrations.css";
 
 export const metadata = {
   title: "Hissab 360",

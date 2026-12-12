@@ -3,18 +3,20 @@
 import React, { useEffect, useRef } from "react";
 
 const CONFIG = {
-  spacing: 18,
-  baseRadius: 1.25,
-  maxRadius: 2.1,
-  mouseRadius: 145,
-  repelStrength: 38,
-  spring: 0.08,
-  damping: 0.78,
-  baseColor: [209, 213, 219], // #d1d5db
-  activeColor: [107, 114, 128], // #6b7280
-  shockwaveSpeed: 10,
-  shockwaveMaxRadius: 340,
-  shockwaveStrength: 28,
+  spacing: 12,
+  baseRadius: 0.85,
+  maxRadius: 1.15,
+  mouseRadius: 210,
+  repelStrength: 62,
+  wakeStrength: 0.35,
+  maxWakeImpulse: 18,
+  spring: 0.11,
+  damping: 0.87,
+  baseColor: [198, 204, 212], // #c6ccd4
+  activeColor: [92, 100, 114], // #5c6472
+  shockwaveSpeed: 11,
+  shockwaveMaxRadius: 420,
+  shockwaveStrength: 42,
 };
 
 export default function DotGridCanvas() {
@@ -31,11 +33,14 @@ export default function DotGridCanvas() {
     let dpr = 1;
     let dots = [];
     let shockwaves = [];
+    const activeDots = [];
     let rafId = 0;
 
     const pointer = {
       x: -9999,
       y: -9999,
+      vx: 0,
+      vy: 0,
       active: false,
     };
 
@@ -77,28 +82,42 @@ export default function DotGridCanvas() {
       }
     }
 
-    function handleMouseMove(e) {
+    function updatePointer(clientX, clientY) {
       const rect = canvas.getBoundingClientRect();
-      pointer.x = e.clientX - rect.left;
-      pointer.y = e.clientY - rect.top;
+      const nx = clientX - rect.left;
+      const ny = clientY - rect.top;
+      if (pointer.active) {
+        pointer.vx = Math.max(-50, Math.min(50, pointer.vx + (nx - pointer.x)));
+        pointer.vy = Math.max(-50, Math.min(50, pointer.vy + (ny - pointer.y)));
+      } else {
+        pointer.vx = 0;
+        pointer.vy = 0;
+      }
+      pointer.x = nx;
+      pointer.y = ny;
       pointer.active = true;
+    }
+
+    function handleMouseMove(e) {
+      updatePointer(e.clientX, e.clientY);
     }
 
     function handleMouseLeave() {
       pointer.active = false;
+      pointer.vx = 0;
+      pointer.vy = 0;
     }
 
     function handleTouchMove(e) {
       if (e.touches.length > 0) {
-        const rect = canvas.getBoundingClientRect();
-        pointer.x = e.touches[0].clientX - rect.left;
-        pointer.y = e.touches[0].clientY - rect.top;
-        pointer.active = true;
+        updatePointer(e.touches[0].clientX, e.touches[0].clientY);
       }
     }
 
     function handleTouchEnd() {
       pointer.active = false;
+      pointer.vx = 0;
+      pointer.vy = 0;
     }
 
     function handleMouseDown(e) {
@@ -133,6 +152,30 @@ export default function DotGridCanvas() {
       const rDiff = CONFIG.activeColor[0] - rBase;
       const gDiff = CONFIG.activeColor[1] - gBase;
       const bDiff = CONFIG.activeColor[2] - bBase;
+      const twoPi = Math.PI * 2;
+      const maxR = CONFIG.mouseRadius;
+      const maxRSq = maxR * maxR;
+      const band = 54;
+      const hasShockwaves = shockwaves.length > 0;
+      const hasPointerVelocity =
+        pointer.active &&
+        (Math.abs(pointer.vx) > 0.1 || Math.abs(pointer.vy) > 0.1);
+      const wakeX = hasPointerVelocity
+        ? Math.max(
+            -CONFIG.maxWakeImpulse,
+            Math.min(CONFIG.maxWakeImpulse, pointer.vx * CONFIG.wakeStrength)
+          ) * 0.25
+        : 0;
+      const wakeY = hasPointerVelocity
+        ? Math.max(
+            -CONFIG.maxWakeImpulse,
+            Math.min(CONFIG.maxWakeImpulse, pointer.vy * CONFIG.wakeStrength)
+          ) * 0.25
+        : 0;
+
+      activeDots.length = 0;
+      ctx.fillStyle = `rgb(${rBase},${gBase},${bBase})`;
+      ctx.beginPath();
 
       for (let i = 0; i < dots.length; i++) {
         const dot = dots[i];
@@ -143,31 +186,60 @@ export default function DotGridCanvas() {
           const dx = dot.ox - pointer.x;
           const dy = dot.oy - pointer.y;
           const distSq = dx * dx + dy * dy;
-          const maxR = CONFIG.mouseRadius;
 
-          if (distSq < maxR * maxR && distSq > 0.001) {
+          if (distSq < maxRSq && distSq > 0.001) {
             const dist = Math.sqrt(distSq);
-            const force =
-              Math.pow(1 - dist / maxR, 1.8) * CONFIG.repelStrength;
+            const falloff = Math.pow(1 - dist / maxR, 1.45);
+            const force = falloff * CONFIG.repelStrength;
             targetX += (dx / dist) * force;
             targetY += (dy / dist) * force;
+
+            if (hasPointerVelocity) {
+              dot.vx += wakeX * falloff;
+              dot.vy += wakeY * falloff;
+            }
           }
         }
 
-        for (let j = 0; j < shockwaves.length; j++) {
-          const sw = shockwaves[j];
-          const dx = dot.ox - sw.x;
-          const dy = dot.oy - sw.y;
-          const dist = Math.sqrt(dx * dx + dy * dy);
-          const band = 42;
-          const diff = Math.abs(dist - sw.radius);
+        if (hasShockwaves) {
+          for (let j = 0; j < shockwaves.length; j++) {
+            const sw = shockwaves[j];
+            const dx = dot.ox - sw.x;
+            const dy = dot.oy - sw.y;
+            const distSq = dx * dx + dy * dy;
+            const outer = sw.radius + band;
+            const inner = Math.max(0, sw.radius - band);
 
-          if (diff < band && dist > 0.001) {
-            const waveForce =
-              (1 - diff / band) * CONFIG.shockwaveStrength * sw.alpha;
-            targetX += (dx / dist) * waveForce;
-            targetY += (dy / dist) * waveForce;
+            if (
+              distSq < outer * outer &&
+              distSq > inner * inner &&
+              distSq > 0.001
+            ) {
+              const dist = Math.sqrt(distSq);
+              const diff = Math.abs(dist - sw.radius);
+              const waveForce =
+                (1 - diff / band) * CONFIG.shockwaveStrength * sw.alpha;
+              targetX += (dx / dist) * waveForce;
+              targetY += (dy / dist) * waveForce;
+            }
           }
+        }
+
+        if (
+          targetX === dot.ox &&
+          targetY === dot.oy &&
+          Math.abs(dot.x - dot.ox) < 0.05 &&
+          Math.abs(dot.y - dot.oy) < 0.05 &&
+          Math.abs(dot.vx) < 0.05 &&
+          Math.abs(dot.vy) < 0.05
+        ) {
+          dot.x = dot.ox;
+          dot.y = dot.oy;
+          dot.vx = 0;
+          dot.vy = 0;
+          ctx.moveTo(dot.ox + CONFIG.baseRadius, dot.oy);
+          ctx.arc(dot.ox, dot.oy, CONFIG.baseRadius, 0, twoPi);
+          continue;
         }
 
         dot.vx = (dot.vx + (targetX - dot.x) * CONFIG.spring) * CONFIG.damping;
@@ -178,8 +250,21 @@ export default function DotGridCanvas() {
         const dispX = dot.x - dot.ox;
         const dispY = dot.y - dot.oy;
         const disp = Math.sqrt(dispX * dispX + dispY * dispY);
-        const t = Math.min(disp / CONFIG.repelStrength, 1);
+        const t = Math.min(disp / (CONFIG.repelStrength * 0.85), 1);
 
+        if (t < 0.02) {
+          ctx.moveTo(dot.x + CONFIG.baseRadius, dot.y);
+          ctx.arc(dot.x, dot.y, CONFIG.baseRadius, 0, twoPi);
+        } else {
+          activeDots.push(dot, t);
+        }
+      }
+
+      ctx.fill();
+
+      for (let i = 0; i < activeDots.length; i += 2) {
+        const dot = activeDots[i];
+        const t = activeDots[i + 1];
         const radius =
           CONFIG.baseRadius + (CONFIG.maxRadius - CONFIG.baseRadius) * t;
         const r = Math.round(rBase + rDiff * t);
@@ -188,9 +273,12 @@ export default function DotGridCanvas() {
 
         ctx.fillStyle = `rgb(${r},${g},${b})`;
         ctx.beginPath();
-        ctx.arc(dot.x, dot.y, radius, 0, Math.PI * 2);
+        ctx.arc(dot.x, dot.y, radius, 0, twoPi);
         ctx.fill();
       }
+
+      pointer.vx *= 0.78;
+      pointer.vy *= 0.78;
 
       rafId = requestAnimationFrame(animate);
     }

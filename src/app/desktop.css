@@ -241,9 +241,10 @@
     width: 100%;
     max-width: none;
     min-height: 0;
-    height: 55.5469vw;
+    height: auto;
     margin: 0;
-    padding: 0;
+    padding: 5vw 0 5.6vw;
+    background: #ffffff;
   }
   #calculator {
     position: relative;

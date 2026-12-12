@@ -2,10 +2,11 @@ import React, { useEffect, useRef, useState } from "react";
 import { Action, Artwork } from "./UI";
 import DotGridCanvas from "./DotGridCanvas";
 import data from "../content.json";
+import { CONTACT_PATH, SIGN_IN_URL } from "../lib/site";
 
-export function Brand({ onClick }) {
+export function Brand({ onClick, href = "#home" }) {
   return (
-    <a className="brand" href="#home" onClick={onClick}>
+    <a className="brand" href={href} onClick={onClick}>
       <Artwork name="logo" />
       Hissab 360
     </a>
@@ -68,18 +69,8 @@ export function Hero({ onDemo }) {
                 {text}
               </a>
             ))}
-            {process.env.NEXT_PUBLIC_SIGN_IN_URL ? (
-              <a href={process.env.NEXT_PUBLIC_SIGN_IN_URL}>Sign up</a>
-            ) : (
-              <span aria-disabled="true" title="Sign-up URL has not been configured">Sign up</span>
-            )}
-            <Action
-              onClick={() => {
-                setOpen(false);
-                if (open) toggle.current?.focus();
-                onDemo();
-              }}
-            >
+            <a href={SIGN_IN_URL}>Sign up</a>
+            <Action href={CONTACT_PATH} onClick={() => setOpen(false)}>
               Let&apos;s Talk
             </Action>
           </nav>
@@ -101,8 +92,11 @@ export function Hero({ onDemo }) {
       <div className="hero-preview">
         <Artwork
           className="desktop-board"
-          name="dashboard"
-          alt="Sales dashboard with weekly revenue, recent sales and top-selling products"
+          src="/assets/screens/dashboard.webp"
+          width="2824"
+          height="1377"
+          fetchPriority="high"
+          alt="Hissab 360 owner dashboard with today's revenue, weekly sales, recent sales and top-selling products"
         />
       </div>
     </section>
